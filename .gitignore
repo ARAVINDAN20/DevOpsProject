@@ -1,0 +1,75 @@
+﻿# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfstate.backup
+.terraform.lock.hcl
+*.tfvars
+terraform.tfstate.d/
+
+# SSH Keys & Certificates
+.ssh/
+*.pem
+*.key
+*.ppk
+id_rsa*
+id_ed25519*
+
+# Python Virtual Environment
+ansible-env/
+venv/
+env/
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.Python
+
+# Secrets & Sensitive Data (IMPORTANT!)
+*secret*
+*password*
+*api*key*
+*.env
+.env.local
+.env.production
+credentials/
+secrets/
+
+# Logs
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Azure
+.azure/
+
+# Docker
+.dockerignore
+
+# Jenkins
+.jenkins/
+jenkins_home/
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*.cache
+
+# Kubernetes
+kubeconfig*
+*.kubeconfig
+
+# Windows
+Thumbs.db
+Desktop.ini

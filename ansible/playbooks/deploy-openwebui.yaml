@@ -1,0 +1,40 @@
+﻿---
+- name: Deploy OpenWebUI to Azure Kubernetes Service
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  
+  vars:
+    namespace: openwebui
+    replicas: 2
+    groq_api_key: "{{ lookup('env', 'GROQ_API_KEY') }}"
+  
+  tasks:
+    - name: Print deployment start
+      debug:
+        msg: "Starting OpenWebUI deployment to AKS..."
+    
+    - name: Create namespace
+      kubernetes.core.k8s:
+        state: present
+        definition:
+          apiVersion: v1
+          kind: Namespace
+          metadata:
+            name: "{{ namespace }}"
+            labels:
+              name: "{{ namespace }}"
+              project: devops-demo
+    
+    - name: Create Groq API secret
+      kubernetes.core.k8s:
+        state: present
+        definition:
+          apiVersion: v1
+          kind: Secret
+          metadata:
+            name: groq-api-key
+            namespace: "{{ namespace }}"
+          type: Opaque
+          stringData:
+            api-key: "{{ groq_api_key }}"

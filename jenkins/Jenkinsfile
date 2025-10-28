@@ -1,0 +1,54 @@
+﻿pipeline {
+    agent any
+    
+    environment {
+        AZURE_SUBSCRIPTION_ID = credentials('azure-subscription-id')
+        GROQ_API_KEY = credentials('groq-api-key')
+        PROJECT_DIR = 'E:\\DevOpsProject'
+    }
+    
+    stages {
+        stage('Checkout Code') {
+            steps {
+                echo '📦 Checking out code from repository...'
+                echo 'Using local project directory'
+            }
+        }
+        
+        stage('Verify Tools') {
+            steps {
+                echo ' Verifying installed tools...'
+                bat 'terraform --version'
+                bat 'az --version'
+                bat 'kubectl version --client'
+                bat 'docker --version'
+            }
+        }
+        
+        stage('Terraform - Infrastructure Check') {
+            steps {
+                echo ' Checking Terraform infrastructure...'
+                dir("${PROJECT_DIR}\\terraform") {
+                    bat 'terraform init'
+                    bat 'terraform validate'
+                }
+            }
+        }
+        
+        stage('Kubernetes - Check Deployment') {
+            steps {
+                echo ' Checking OpenWebUI deployment...'
+                bat 'kubectl get all -n openwebui'
+            }
+        }
+    }
+    
+    post {
+        success {
+            echo ' PIPELINE SUCCESSFUL!'
+        }
+        failure {
+            echo ' Pipeline failed!'
+        }
+    }
+}
